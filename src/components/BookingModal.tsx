@@ -141,7 +141,7 @@ export function BookingModal({ open, onClose, prefill }: BookingModalProps) {
                 type="date"
                 value={travelDate}
                 onChange={(e) => setTravelDate(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#D4AF37]"
+                className="h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
             <div className="sm:col-span-3">
@@ -151,7 +151,7 @@ export function BookingModal({ open, onClose, prefill }: BookingModalProps) {
               <select
                 value={days}
                 onChange={(e) => setDays(Number(e.target.value))}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#D4AF37]"
+                className="h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#D4AF37]"
               >
                 {[1, 2, 3, 4, 5].map((d) => (
                   <option key={d} value={d}>
@@ -167,7 +167,7 @@ export function BookingModal({ open, onClose, prefill }: BookingModalProps) {
               <select
                 value={seater}
                 onChange={(e) => setSeater(e.target.value as SeaterType)}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2.5 text-sm text-[var(--text-primary)] whitespace-nowrap focus:outline-none focus:border-[#D4AF37]"
+                className="h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)] whitespace-nowrap focus:outline-none focus:border-[#D4AF37]"
               >
                 <option value="13-Seater Executive">13-Seater Executive</option>
                 <option value="17-Seater Group">17-Seater Group</option>
@@ -177,10 +177,11 @@ export function BookingModal({ open, onClose, prefill }: BookingModalProps) {
 
           <button
             type="submit"
-            className="gold-shimmer-btn w-full inline-flex items-center justify-center gap-2 rounded-2xl py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl"
+            className="gold-shimmer-btn w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl"
           >
-            <MessageCircle className="h-4 w-4" />
-            <span>Send Inquiry on WhatsApp</span>
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span className="sm:hidden">WhatsApp Inquiry</span>
+            <span className="hidden sm:inline">Send Inquiry on WhatsApp</span>
           </button>
         </form>
 

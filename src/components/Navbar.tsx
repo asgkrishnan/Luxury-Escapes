@@ -63,16 +63,16 @@ export function Navbar({ onBookClick, theme, onToggleTheme }: NavbarProps) {
         />
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-        <a href="#window" className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
-          <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[var(--gold-bright)] shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+        <a href="#window" className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
+          <div className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[var(--gold-bright)] shrink-0">
             <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </div>
           <div className="min-w-0">
-            <div className="font-editorial text-base sm:text-xl font-semibold tracking-wide text-[var(--text-primary)] leading-none whitespace-nowrap">
+            <div className="font-editorial text-sm sm:text-xl font-semibold tracking-wide text-[var(--text-primary)] leading-none whitespace-nowrap">
               LUXURY <span className="italic text-[var(--gold-bright)]">Escapes</span>
             </div>
-            <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[var(--text-subtle)] mt-0.5 whitespace-nowrap">
+            <div className="text-[8px] sm:text-[10px] uppercase tracking-[0.11em] sm:tracking-[0.2em] text-[var(--text-subtle)] mt-0.5 whitespace-nowrap">
               Force Urbania · Namakkal
             </div>
           </div>
@@ -100,15 +100,15 @@ export function Navbar({ onBookClick, theme, onToggleTheme }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             title={theme === 'dark' ? 'Daylight Ivory Mode' : 'Dark Lounge Mode'}
-            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--gold-bright)] hover:border-[#D4AF37]/60 transition-colors"
+            className="inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--gold-bright)] hover:border-[#D4AF37]/60 transition-colors shrink-0"
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === 'dark' ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
           </button>
 
           <a
@@ -122,7 +122,7 @@ export function Navbar({ onBookClick, theme, onToggleTheme }: NavbarProps) {
           <button
             type="button"
             onClick={onBookClick}
-            className="gold-shimmer-btn rounded-full px-2.5 sm:px-5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] whitespace-nowrap"
+            className="gold-shimmer-btn rounded-full px-2 sm:px-5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] whitespace-nowrap shrink-0"
           >
             <span className="sm:hidden">Book</span>
             <span className="hidden sm:inline">Book Urbania</span>
@@ -133,9 +133,9 @@ export function Navbar({ onBookClick, theme, onToggleTheme }: NavbarProps) {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]"
+            className="inline-flex md:hidden h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shrink-0"
           >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileMenuOpen ? <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Menu className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
           </button>
         </div>
       </div>

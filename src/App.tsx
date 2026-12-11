@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplashPreloader } from './components/SplashPreloader';
 import { Navbar, type ThemeMode } from './components/Navbar';
 import { HeroWindowSection } from './components/HeroWindowSection';
@@ -14,8 +12,6 @@ import { BookingModal, type BookingDraft } from './components/BookingModal';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { Footer } from './components/Footer';
 import type { SeaterType, TravelPackage } from './data/escapesData';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const THEME_STORAGE_KEY = 'luxury_escapes_theme_v2';
 
@@ -48,42 +44,49 @@ export function App() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !mainRef.current) return;
+    if (!mainRef.current) return;
 
-    const ctx = gsap.context(() => {
-      const sections = gsap.utils.toArray<HTMLElement>('.reveal-section');
-      sections.forEach((sec) => {
-        const items = sec.querySelectorAll<HTMLElement>('.reveal-item');
-        if (items.length === 0) return;
+    const items = Array.from(mainRef.current.querySelectorAll<HTMLElement>('.reveal-item'));
+    if (items.length === 0) return;
 
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 32 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: sec,
-              start: 'top 88%',
-              end: 'bottom top',
-              toggleActions: 'play reset play reset',
-            },
-          }
-        );
+    if (prefersReduced) {
+      items.forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
       });
-    }, mainRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    if (splashDone) {
-      ScrollTrigger.refresh();
+      return;
     }
-  }, [splashDone]);
+
+    items.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      el.style.transition =
+        'opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+      if (rect.top < window.innerHeight * 0.92) {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      } else {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(26px)';
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            observer.unobserve(el);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+    );
+
+    items.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const handleSplashComplete = useCallback(() => {
     setSplashDone(true);

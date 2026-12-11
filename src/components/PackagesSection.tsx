@@ -101,7 +101,7 @@ export function PackagesSection({ onBookPackage }: PackagesSectionProps) {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-editorial text-2xl font-semibold text-[var(--text-primary)]">
+                  <h3 className="mt-4 font-editorial text-2xl font-semibold text-[var(--text-primary)] md:min-h-[3.5rem] leading-tight">
                     {pkg.title}
                   </h3>
 

@@ -191,9 +191,10 @@ export function TripRouteBuilder({ onRequestQuote }: TripRouteBuilderProps) {
           <div className="reveal-item lg:col-span-6 flex flex-col justify-between rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-7 shadow-xl">
             <div>
               <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#070B12] p-4">
-                <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-widest text-[#F7F3EA]/70 mb-2">
-                  <span>South India Corridor</span>
-                  <span className="text-[#14B8A6] font-semibold truncate">
+                <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] uppercase tracking-wider sm:tracking-widest text-[#F7F3EA]/70 mb-2">
+                  <span className="hidden sm:inline shrink-0">South India Corridor</span>
+                  <span className="sm:hidden shrink-0">Route</span>
+                  <span className="text-[#14B8A6] font-semibold truncate min-w-0 text-right">
                     Namakkal → {route.name}
                   </span>
                 </div>
@@ -344,31 +345,34 @@ export function TripRouteBuilder({ onRequestQuote }: TripRouteBuilderProps) {
               </div>
 
               {/* Compact Non-Wrapping Telemetry Tiles */}
-              <div className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 sm:p-3.5">
-                  <div className="flex items-center gap-1 text-[9.5px] sm:text-[10px] uppercase tracking-wider text-[var(--text-subtle)] whitespace-nowrap">
+              <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 sm:p-3.5">
+                  <div className="flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-subtle)] whitespace-nowrap">
                     <Navigation className="h-3 w-3 text-[#14B8A6] shrink-0" />
-                    <span>Distance</span>
+                    <span className="sm:hidden">Dist.</span>
+                    <span className="hidden sm:inline">Distance</span>
                   </div>
-                  <div className="mt-1 text-sm sm:text-lg font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
+                  <div className="mt-1 text-xs sm:text-lg font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
                     ~{route.distanceKm} km
                   </div>
                 </div>
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 sm:p-3.5">
-                  <div className="flex items-center gap-1 text-[9.5px] sm:text-[10px] uppercase tracking-wider text-[var(--text-subtle)] whitespace-nowrap">
+                <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 sm:p-3.5">
+                  <div className="flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-subtle)] whitespace-nowrap">
                     <Clock className="h-3 w-3 text-[#D4AF37] shrink-0" />
-                    <span>Drive Time</span>
+                    <span className="sm:hidden">Drive</span>
+                    <span className="hidden sm:inline">Drive Time</span>
                   </div>
-                  <div className="mt-1 text-sm sm:text-lg font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
+                  <div className="mt-1 text-xs sm:text-lg font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
                     {route.shortDriveTime}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 sm:p-3.5">
-                  <div className="flex items-center gap-1 text-[9.5px] sm:text-[10px] uppercase tracking-wider text-[var(--text-subtle)] whitespace-nowrap">
+                <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 sm:p-3.5">
+                  <div className="flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-subtle)] whitespace-nowrap">
                     <MapPin className="h-3 w-3 text-[var(--gold-bright)] shrink-0" />
-                    <span>Duration</span>
+                    <span className="sm:hidden">Days</span>
+                    <span className="hidden sm:inline">Duration</span>
                   </div>
-                  <div className="mt-1 text-sm sm:text-lg font-bold text-[var(--gold-bright)] tabular-nums whitespace-nowrap">
+                  <div className="mt-1 text-xs sm:text-lg font-bold text-[var(--gold-bright)] tabular-nums whitespace-nowrap">
                     {days} {days === 1 ? 'Day' : 'Days'}
                   </div>
                 </div>

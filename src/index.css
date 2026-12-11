@@ -116,9 +116,30 @@ html.light .light-card-shadow {
   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
 }
 
+@keyframes urbaniaRoadPan {
+  0% {
+    transform: translate3d(0%, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-16%, 0, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0) scale(1.03);
+  }
+}
+
+.animate-urbania-pan {
+  animation: urbaniaRoadPan 26s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gold-shimmer-btn::after {
     animation: none;
     display: none;
+  }
+  .animate-urbania-pan {
+    animation: none;
+    transform: translate3d(-8%, 0, 0);
   }
 }

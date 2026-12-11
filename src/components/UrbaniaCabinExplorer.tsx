@@ -48,10 +48,11 @@ export function UrbaniaCabinExplorer({
           <div
             role="tablist"
             aria-label="Select Force Urbania Seater Configuration"
-            className="inline-flex rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 self-start"
+            className="inline-flex max-w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1 sm:p-1.5 self-start"
           >
             {(['13-Seater Executive', '17-Seater Group'] as const).map((opt) => {
               const active = seater === opt;
+              const shortLabel = opt.startsWith('13') ? '13-Seater' : '17-Seater';
               return (
                 <button
                   key={opt}
@@ -59,14 +60,15 @@ export function UrbaniaCabinExplorer({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSeater(opt)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
                     active
                       ? 'bg-[#D4AF37] text-[#070B12] shadow-md'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Users className="h-3.5 w-3.5 shrink-0" />
-                  <span>{opt}</span>
+                  <span className="sm:hidden">{shortLabel}</span>
+                  <span className="hidden sm:inline">{opt}</span>
                 </button>
               );
             })}
@@ -78,9 +80,9 @@ export function UrbaniaCabinExplorer({
           {/* Left: Top-Down Luxury Cabin Seat Map + Clickable Hotspots */}
           <div className="reveal-item lg:col-span-7">
             <div className="relative rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 sm:p-7 shadow-xl">
-              <div className="mb-4 flex items-center justify-between text-[11px] uppercase tracking-widest text-[var(--text-subtle)]">
-                <span>Top-Down Coach Blueprint · {seater}</span>
-                <span className="text-[#14B8A6] font-semibold">Tap Hotspots</span>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] uppercase tracking-wider sm:tracking-widest text-[var(--text-subtle)]">
+                <span className="break-normal">Top-Down Coach Blueprint · {seater}</span>
+                <span className="text-[#14B8A6] font-semibold shrink-0">Tap Hotspots</span>
               </div>
 
               {/* Coach Shell */}
@@ -174,7 +176,7 @@ export function UrbaniaCabinExplorer({
 
                 {/* Rear Luggage Boot */}
                 <div
-                  className={`flex w-11 sm:w-16 flex-col items-center justify-center rounded-xl border border-dashed text-center text-[8px] sm:text-[9px] font-bold uppercase tracking-wider transition-colors pt-3 ${
+                  className={`flex w-11 sm:w-16 flex-col items-center justify-center rounded-xl border border-dashed text-center text-[8px] sm:text-[9px] font-bold uppercase tracking-wider transition-colors px-1 ${
                     activeHotspotId === 'luggage-boot'
                       ? 'border-[#14B8A6] bg-[#14B8A6]/15 text-[#14B8A6]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)]'
@@ -259,19 +261,19 @@ export function UrbaniaCabinExplorer({
                 ))}
               </div>
 
-              <div className="mt-7 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-                <div>
+              <div className="mt-7 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
+                <div className="min-w-0">
                   <div className="text-[10px] uppercase tracking-widest text-[var(--text-subtle)]">
                     Selected Coach
                   </div>
-                  <div className="text-sm font-bold text-[var(--gold-bright)]">
+                  <div className="text-xs sm:text-sm font-bold text-[var(--gold-bright)] whitespace-nowrap">
                     {seater}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onReserveCabin(seater)}
-                  className="gold-shimmer-btn rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap"
+                  className="gold-shimmer-btn rounded-xl px-3.5 sm:px-4 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0"
                 >
                   Reserve Coach
                 </button>
