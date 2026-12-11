@@ -95,7 +95,7 @@ export function HeroWindowSection(_props: HeroWindowSectionProps) {
         pointerRef.current.targetX = 0;
         pointerRef.current.targetY = 0;
       }}
-      className="relative w-full h-[calc(100svh-72px)] min-h-[540px] max-h-[860px] overflow-hidden select-none cursor-pointer bg-[#070B12] focus:outline-none"
+      className="relative w-full h-[calc(100svh-72px)] min-h-[460px] md:min-h-[540px] max-h-[860px] overflow-hidden select-none cursor-pointer bg-[#070B12] focus:outline-none"
     >
       {/* Background: Stacked Looping MP4 Videos with 700ms Crossfade + Mouse Parallax */}
       <div
@@ -147,15 +147,24 @@ export function HeroWindowSection(_props: HeroWindowSectionProps) {
         }}
       />
 
-      {/* Foreground Layer: Photorealistic Force Urbania Window Frame (or CSS fallback) */}
+      {/* Foreground Layer: Desktop 16:9 Window Frame + Mobile 9:16 Window Frame */}
       {!imgFailed ? (
-        <img
-          src="/images/urbania-window-frame.png"
-          alt=""
-          aria-hidden="true"
-          onError={() => setImgFailed(true)}
-          className="pointer-events-none absolute inset-0 z-20 h-full w-full object-cover"
-        />
+        <>
+          <img
+            src="/images/urbania-window-frame.png"
+            alt=""
+            aria-hidden="true"
+            onError={() => setImgFailed(true)}
+            className="pointer-events-none absolute inset-0 z-20 hidden md:block h-full w-full object-cover"
+          />
+          <img
+            src="/images/urbania-window-frame-mobile.png"
+            alt=""
+            aria-hidden="true"
+            onError={() => setImgFailed(true)}
+            className="pointer-events-none absolute inset-0 z-20 block md:hidden h-full w-full object-cover"
+          />
+        </>
       ) : (
         <div
           aria-hidden="true"
@@ -164,15 +173,15 @@ export function HeroWindowSection(_props: HeroWindowSectionProps) {
       )}
 
       {/* Centered Minimal Glass Content Overlay */}
-      <div className="relative z-30 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-6 sm:px-8 text-center">
-        <h1 className="font-editorial text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F7F3EA] leading-[1.1] drop-shadow-[0_4px_22px_rgba(0,0,0,0.6)]">
+      <div className="relative z-30 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-10 sm:px-12 text-center">
+        <h1 className="font-editorial text-[22px] sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F7F3EA] leading-[1.12] drop-shadow-[0_4px_22px_rgba(0,0,0,0.6)]">
           {scene.headlineStart}{' '}
           <span className="italic text-[#F3D578]">{scene.headlineAccent}</span>
         </h1>
       </div>
 
       {/* Subtle Bottom-Center Tap Indicator Pill */}
-      <div className="pointer-events-none absolute bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-30">
+      <div className="pointer-events-none absolute bottom-[22%] md:bottom-8 left-1/2 -translate-x-1/2 z-30">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F3EA]/25 bg-[#070B12]/55 px-3 py-1 text-[10px] sm:text-[11px] font-medium text-[#F7F3EA]/90 backdrop-blur-md whitespace-nowrap shadow-md">
           <MousePointerClick className="h-3 w-3 text-[#F3D578]" />
           <span>Tap window · {activeScene + 1}/{WINDOW_SCENES.length}</span>
