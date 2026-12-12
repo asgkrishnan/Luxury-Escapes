@@ -117,6 +117,19 @@ export const CABIN_HOTSPOTS: CabinHotspot[] = [
   },
 ];
 
+export interface RouteWaypoint {
+  name: string;
+  x: number;
+  y: number;
+  tag?: string;
+}
+
+export interface GpsWaypoint {
+  name: string;
+  coords: [number, number]; // [lng, lat]
+  tag?: string;
+}
+
 export interface DestinationRoute {
   id: string;
   name: string;
@@ -126,8 +139,8 @@ export interface DestinationRoute {
   shortDriveTime: string;
   recommendedDays: string;
   highlights: string[];
-  waypoint: { name: string; x: number; y: number };
-  curveEnd: { x: number; y: number };
+  waypoints: RouteWaypoint[];
+  gpsWaypoints: GpsWaypoint[];
 }
 
 export const DESTINATIONS: DestinationRoute[] = [
@@ -145,14 +158,26 @@ export const DESTINATIONS: DestinationRoute[] = [
       'Botanical Gardens & Ooty Lake',
       'Sim’s Park & Dolphin’s Nose, Coonoor',
     ],
-    waypoint: { name: 'Mettupalayam', x: 142, y: 102 },
-    curveEnd: { x: 118, y: 58 },
+    waypoints: [
+      { name: 'Namakkal', x: 280, y: 155, tag: 'Start' },
+      { name: 'Bhavani', x: 233, y: 136 },
+      { name: 'Mettupalayam', x: 183, y: 118, tag: 'Foothills' },
+      { name: 'Coonoor', x: 151, y: 92 },
+      { name: 'Ooty', x: 126, y: 72, tag: 'Queen of Hills' },
+    ],
+    gpsWaypoints: [
+      { name: 'Namakkal', coords: [78.1674, 11.2189], tag: 'Start' },
+      { name: 'Bhavani', coords: [77.6822, 11.4457] },
+      { name: 'Mettupalayam', coords: [76.9350, 11.2990], tag: 'Foothills' },
+      { name: 'Coonoor', coords: [76.7959, 11.3530] },
+      { name: 'Ooty', coords: [76.6950, 11.4102], tag: 'Queen of Hills' },
+    ],
   },
   {
     id: 'kodaikanal',
     name: 'Kodaikanal',
     region: 'Palani Hills · Tamil Nadu',
-    distanceKm: 205,
+    distanceKm: 225,
     driveTime: '4 hrs 30 mins',
     shortDriveTime: '4h 30m',
     recommendedDays: '2 – 3 Days',
@@ -162,8 +187,20 @@ export const DESTINATIONS: DestinationRoute[] = [
       'Pine Forest & Guna Caves',
       'Moir Point & Mannavanur Meadows',
     ],
-    waypoint: { name: 'Dindigul', x: 208, y: 162 },
-    curveEnd: { x: 158, y: 186 },
+    waypoints: [
+      { name: 'Namakkal', x: 280, y: 155, tag: 'Start' },
+      { name: 'Karur', x: 260, y: 178 },
+      { name: 'Dindigul', x: 238, y: 201 },
+      { name: 'Batlagundu', x: 206, y: 215, tag: 'Ghat Base' },
+      { name: 'Kodaikanal', x: 167, y: 222, tag: 'Palani Hills' },
+    ],
+    gpsWaypoints: [
+      { name: 'Namakkal', coords: [78.1674, 11.2189], tag: 'Start' },
+      { name: 'Karur', coords: [78.0766, 10.9601] },
+      { name: 'Dindigul', coords: [77.9803, 10.3624] },
+      { name: 'Batlagundu', coords: [77.7596, 10.1656], tag: 'Ghat Base' },
+      { name: 'Kodaikanal', coords: [77.4892, 10.2381], tag: 'Palani Hills' },
+    ],
   },
   {
     id: 'munnar',
@@ -179,14 +216,26 @@ export const DESTINATIONS: DestinationRoute[] = [
       'Top Station Cloud Viewpoint',
       'Kolukkumalai Tea Estates',
     ],
-    waypoint: { name: 'Udumalpet', x: 174, y: 118 },
-    curveEnd: { x: 94, y: 174 },
+    waypoints: [
+      { name: 'Namakkal', x: 280, y: 155, tag: 'Start' },
+      { name: 'Erode', x: 240, y: 157 },
+      { name: 'Udumalpet', x: 199, y: 178 },
+      { name: 'Marayoor', x: 158, y: 196, tag: 'Sandalwood' },
+      { name: 'Munnar', x: 119, y: 210, tag: 'Tea Valleys' },
+    ],
+    gpsWaypoints: [
+      { name: 'Namakkal', coords: [78.1674, 11.2189], tag: 'Start' },
+      { name: 'Erode', coords: [77.7172, 11.3410] },
+      { name: 'Udumalpet', coords: [77.2470, 10.5880] },
+      { name: 'Marayoor', coords: [77.1590, 10.2730], tag: 'Sandalwood' },
+      { name: 'Munnar', coords: [77.0595, 10.0889], tag: 'Tea Valleys' },
+    ],
   },
   {
     id: 'coorg',
     name: 'Coorg',
     region: 'Kodagu · Karnataka',
-    distanceKm: 390,
+    distanceKm: 365,
     driveTime: '7 hrs 30 mins',
     shortDriveTime: '7h 30m',
     recommendedDays: '3 – 4 Days',
@@ -196,14 +245,26 @@ export const DESTINATIONS: DestinationRoute[] = [
       'Mandalpatti Mist Ridge',
       'Namdroling Golden Temple',
     ],
-    waypoint: { name: 'Mysuru', x: 182, y: 74 },
-    curveEnd: { x: 106, y: 42 },
+    waypoints: [
+      { name: 'Namakkal', x: 280, y: 155, tag: 'Start' },
+      { name: 'Salem', x: 288, y: 120 },
+      { name: 'Mettur', x: 245, y: 97, tag: 'Dam' },
+      { name: 'Mysuru', x: 181, y: 69 },
+      { name: 'Coorg', x: 119, y: 53, tag: 'Coffee Mist' },
+    ],
+    gpsWaypoints: [
+      { name: 'Namakkal', coords: [78.1674, 11.2189], tag: 'Start' },
+      { name: 'Salem', coords: [78.1460, 11.6643] },
+      { name: 'Mettur', coords: [77.8009, 11.7863], tag: 'Dam' },
+      { name: 'Mysuru', coords: [76.6394, 12.2958] },
+      { name: 'Coorg', coords: [75.7397, 12.4244], tag: 'Coffee Mist' },
+    ],
   },
   {
     id: 'rameswaram-kanyakumari',
     name: 'Rameswaram & Kanyakumari',
     region: 'Southern Coast · Tamil Nadu',
-    distanceKm: 440,
+    distanceKm: 480,
     driveTime: '7 hrs 45 mins',
     shortDriveTime: '7h 45m',
     recommendedDays: '3 – 5 Days',
@@ -213,14 +274,26 @@ export const DESTINATIONS: DestinationRoute[] = [
       'Vivekananda Rock Memorial',
       'Triveni Sangam Sunrise & Sunset',
     ],
-    waypoint: { name: 'Madurai', x: 242, y: 152 },
-    curveEnd: { x: 298, y: 214 },
+    waypoints: [
+      { name: 'Namakkal', x: 280, y: 155, tag: 'Start' },
+      { name: 'Trichy', x: 322, y: 171 },
+      { name: 'Madurai', x: 299, y: 208 },
+      { name: 'Rameswaram', x: 368, y: 228, tag: 'Pamban' },
+      { name: 'Kanyakumari', x: 272, y: 268, tag: 'Land’s End' },
+    ],
+    gpsWaypoints: [
+      { name: 'Namakkal', coords: [78.1674, 11.2189], tag: 'Start' },
+      { name: 'Trichy', coords: [78.7047, 10.7905] },
+      { name: 'Madurai', coords: [78.1198, 9.9252] },
+      { name: 'Rameswaram', coords: [79.3129, 9.2876], tag: 'Pamban' },
+      { name: 'Kanyakumari', coords: [77.5385, 8.0883], tag: 'Land’s End' },
+    ],
   },
   {
     id: 'yercaud',
     name: 'Yercaud',
     region: 'Shevaroy Hills · Salem',
-    distanceKm: 82,
+    distanceKm: 95,
     driveTime: '2 hrs 00 mins',
     shortDriveTime: '2h 00m',
     recommendedDays: '1 – 2 Days',
@@ -230,8 +303,20 @@ export const DESTINATIONS: DestinationRoute[] = [
       'Pagoda Point & Lady’s Seat',
       'Kiliyur Falls & Coffee Estates',
     ],
-    waypoint: { name: 'Salem', x: 266, y: 112 },
-    curveEnd: { x: 318, y: 78 },
+    waypoints: [
+      { name: 'Namakkal', x: 280, y: 155, tag: 'Start' },
+      { name: 'Rasipuram', x: 295, y: 132 },
+      { name: 'Salem', x: 315, y: 108 },
+      { name: '20 Hairpins', x: 347, y: 90, tag: 'Ghat Bends' },
+      { name: 'Yercaud', x: 373, y: 72, tag: 'Shevaroy' },
+    ],
+    gpsWaypoints: [
+      { name: 'Namakkal', coords: [78.1674, 11.2189], tag: 'Start' },
+      { name: 'Rasipuram', coords: [78.1856, 11.4631] },
+      { name: 'Salem', coords: [78.1460, 11.6643] },
+      { name: '20 Hairpins', coords: [78.2020, 11.7510], tag: 'Ghat Bends' },
+      { name: 'Yercaud', coords: [78.2097, 11.7753], tag: 'Shevaroy' },
+    ],
   },
 ];
 
